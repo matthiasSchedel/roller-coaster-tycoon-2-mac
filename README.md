@@ -39,6 +39,29 @@ Or run:
 ./scripts/setup.sh /path/to/RCT2
 ```
 
+## Fullscreen / native resolution
+
+OpenRCT2 has a native fullscreen mode:
+
+```sh
+./scripts/configure-fullscreen.sh
+```
+
+The script updates the macOS OpenRCT2 config:
+
+```text
+~/Library/Application Support/OpenRCT2/config.ini
+```
+
+It sets `[general] fullscreen_mode = 1` and writes the detected display size to
+`fullscreen_width` / `fullscreen_height`. Override detection with:
+
+```sh
+FULLSCREEN_WIDTH=2560 FULLSCREEN_HEIGHT=1600 ./scripts/configure-fullscreen.sh
+```
+
+The same setting is available in `Options -> Display -> Fullscreen mode`.
+
 ## Prerequisites
 
 1. Apple Silicon Mac.
