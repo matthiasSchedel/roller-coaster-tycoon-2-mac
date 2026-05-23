@@ -61,6 +61,32 @@ assets into OpenRCT2's standard macOS data directory:
 ~/Library/Application Support/OpenRCT2/rct2
 ```
 
+## HD / Modern Resolution Path
+
+OpenRCT2 is already the modern engine. Keep the v1 install, then tune display
+settings for Retina/4K:
+
+| Setting | Value to try | Why |
+|---|---|---|
+| `fullscreen_mode` | `2` | Borderless fullscreen at desktop resolution. |
+| `drawing_engine` | `SOFTWARE_HWD` | Uses hardware display output for scaling while keeping the software renderer. |
+| `window_scale` | `2.000000` on 4K/Retina | Keeps UI readable at high resolution. |
+| `infer_display_dpi` | `true` | Lets OpenRCT2 adapt scale from display DPI. |
+| `transparent_screenshot` | `true` | Better high-res park screenshots. |
+
+OpenRCT2 documents these in its display/options docs:
+<https://docs.openrct2.io/en/latest/setup/options.html>.
+
+Apply the config:
+
+```sh
+./scripts/hd-setup.sh
+```
+
+Optional HD/community content: OpenRCT2 supports asset packs and plugins, but
+this repo does not install packs automatically because licensing and art style
+choices are pack-specific.
+
 ## Known caveats
 
 | Caveat | Current state |
@@ -78,6 +104,7 @@ assets into OpenRCT2's standard macOS data directory:
 |-- screenshots/
 |   `-- main-menu.png
 `-- scripts/
+    |-- hd-setup.sh
     `-- setup.sh
 ```
 
